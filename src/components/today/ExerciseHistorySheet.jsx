@@ -27,11 +27,15 @@ export default function ExerciseHistorySheet({ name, sessions, onClose }) {
     <>
       <div className="sheet-backdrop fixed left-0 right-0 top-0 z-40" style={{ bottom: '-120px' }} onClick={onClose} />
       <div
-        className="glass-float glass-sheet fixed left-0 right-0 rounded-t-3xl z-50 p-5 animate-slide-up max-h-[80dvh] overflow-y-auto overscroll-contain"
-        style={{ bottom: '-120px', paddingBottom: 'calc(1.5rem + 120px + env(safe-area-inset-bottom))' }}
+        className="glass-float glass-sheet fixed left-0 right-0 rounded-t-3xl z-50 animate-slide-up max-h-[80dvh] flex flex-col"
+        style={{ bottom: '-120px' }}
         role="dialog"
         aria-label={`${name} history`}
       >
+        <div
+          className="min-h-0 flex-1 overflow-y-auto overscroll-none p-5"
+          style={{ paddingBottom: 'calc(1.5rem + 120px + env(safe-area-inset-bottom))' }}
+        >
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold">{name}</h2>
           <button onClick={onClose} aria-label="Close" className="w-9 h-9 flex items-center justify-center rounded-full text-secondary hover:bg-white/[.06]">
@@ -67,6 +71,7 @@ export default function ExerciseHistorySheet({ name, sessions, onClose }) {
             )
           })}
         </ul>
+        </div>
       </div>
     </>
   )

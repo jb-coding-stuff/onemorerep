@@ -40,7 +40,8 @@ export default function PostWorkoutSummary({ workout, onDone, onCancel }) {
 
   return (
     <div className="sheet-backdrop fixed left-0 right-0 top-0 z-50 flex items-end" style={{ bottom: '-120px' }}>
-      <div className="glass-float glass-sheet w-full rounded-t-3xl p-6 max-h-[80dvh] overflow-y-auto overscroll-contain animate-slide-up" style={{ paddingBottom: 'calc(2.5rem + 120px)' }}>
+      <div className="glass-float glass-sheet w-full rounded-t-3xl max-h-[80dvh] flex flex-col animate-slide-up">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-none p-6" style={{ paddingBottom: 'calc(2.5rem + 120px)' }}>
         <h2 className="text-2xl font-bold mb-6">Workout Complete!</h2>
 
         {/* Duration */}
@@ -100,6 +101,7 @@ export default function PostWorkoutSummary({ workout, onDone, onCancel }) {
             Back to workout
           </button>
         )}
+      </div>
       </div>
     </div>
   )

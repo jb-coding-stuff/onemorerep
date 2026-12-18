@@ -57,11 +57,17 @@ export default function SwapDrawer({ exercise, onSelect, onClose }) {
       <div className="sheet-backdrop fixed left-0 right-0 top-0 z-40" style={{ bottom: '-120px' }} onClick={onClose} />
 
       <div
-        className="glass-float glass-sheet fixed left-0 right-0 rounded-t-3xl z-50 p-5 animate-slide-up max-h-[85dvh] overflow-y-auto overscroll-contain"
-        style={{ bottom: '-120px', paddingBottom: 'calc(1.25rem + 120px + env(safe-area-inset-bottom))' }}
+        className="glass-float glass-sheet fixed left-0 right-0 rounded-t-3xl z-50 animate-slide-up max-h-[85dvh] flex flex-col"
+        style={{ bottom: '-120px' }}
         role="dialog"
         aria-label="Swap exercise"
       >
+        {/* The sheet itself stays put; only this inner area scrolls, and it
+            doesn't bounce or pull the sheet down. */}
+        <div
+          className="min-h-0 flex-1 overflow-y-auto overscroll-none p-5"
+          style={{ paddingBottom: 'calc(1.25rem + 120px + env(safe-area-inset-bottom))' }}
+        >
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-semibold">Swap {exercise.name}</h3>
           <button onClick={onClose} aria-label="Close" className="w-9 h-9 flex items-center justify-center rounded-full text-secondary hover:bg-white/[.06]">
@@ -122,6 +128,7 @@ export default function SwapDrawer({ exercise, onSelect, onClose }) {
             </button>
           </div>
         )}
+        </div>
       </div>
     </>
   )
