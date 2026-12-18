@@ -7,6 +7,10 @@
  */
 export function installViewportFix() {
   const reset = () => {
+    // Never fight the keyboard: while a field is focused iOS scrolls the page
+    // on its own, and resetting it makes the screen flicker.
+    const a = document.activeElement
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return
     if (window.scrollX || window.scrollY) window.scrollTo(0, 0)
     const el = document.scrollingElement
     if (el && (el.scrollTop || el.scrollLeft)) {
@@ -27,6 +31,4 @@ export function installViewportFix() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') resetSoon()
   })
-  window.visualViewport?.addEventListener('resize', resetSoon)
-  window.visualViewport?.addEventListener('scroll', reset)
 }

@@ -158,7 +158,7 @@ export default function ExerciseCard({
               onChange={e => setDraft(e.target.value)}
               placeholder="Comment for next time, e.g. seat 4, felt easy"
               aria-label="Exercise comment"
-              className="w-full px-3 py-2.5 bg-white/[.06] border border-white/10 rounded-xl text-sm resize-none"
+              className="w-full px-3 py-2.5 bg-white/[.06] border border-white/10 rounded-xl text-base resize-none"
             />
             <div className="flex gap-2 mt-2">
               <button onClick={saveNote} className="btn-primary flex-1 py-2 text-sm font-medium">Save</button>
